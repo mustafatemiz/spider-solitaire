@@ -11,3 +11,9 @@ Tap a run and a highlighted destination, or drag it. Undo reverses a move or sto
 ## Deploy
 
 The GitHub Actions workflow in `.github/workflows/deploy.yml` publishes the static PWA to GitHub Pages after pushes to `main`. In the repository's **Settings → Pages**, select **GitHub Actions** as the build and deployment source. The first workflow run publishes the site.
+
+## Feedback · 23-11-2026
+
+Settings now offers the shared Feedback form before About, using the `@temiz/design` 0.4.0 static adapter. Save your AI Manager device feedback key, choose Pick this or Needs changes and add an optional comment. App version and the `?variant=` value (or `default`) are attached automatically. Offline feedback waits locally; reconnect or choose Retry waiting feedback. Invalid keys and delivery errors preserve the queue. Forget key removes the local credential. Existing app data is unchanged. Physical phone submission and reconnect acceptance remain open.
+
+![Feedback in phone Settings](docs/feedback-mobile.png)
