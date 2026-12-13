@@ -1,0 +1,7 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const source=fs.readFileSync(require('node:path').join(__dirname,'app.js'),'utf8').split("$('#stock').onclick")[0];
+const context=vm.createContext({document:{querySelector:()=>({})}});vm.runInContext(source,context);
+const run=code=>vm.runInContext(code,context);
+test('standard deal and suit counts',()=>{for(const n of [1,2,4]){assert.equal(run('state=newState('+n+');state.stock.length'),50);assert.equal(run('state.cols.flat().filter(c=>c.faceUp).length'),10);assert.equal(run('state.cols.every((c,i)=>c.length===(i<4?6:5)&&c.at(-1).faceUp)'),true);assert.equal(run('new Set([...state.cols.flat(),...state.stock].map(c=>c.suit)).size'),n);assert.equal(run('Object.values([...state.cols.flat(),...state.stock].reduce((a,c)=>(a[c.suit]=(a[c.suit]||0)+1,a),{})).every(v=>v===104/state.suits)'),true)}});
+test('mixed suits can stack but cannot move together',()=>{assert.equal(run("state=newState();state.cols[0]=[{rank:7,suit:'♠',faceUp:true},{rank:6,suit:'♥',faceUp:true}];state.cols[1]=[{rank:7,suit:'♠',faceUp:true}];selected={col:0,idx:1};legal(1)"),true);assert.equal(run('movable(0,0)'),false);assert.equal(run('movable(0,1)'),true)});
+test('only same-suit runs clear',()=>{assert.equal(run("state=newState();state.cols[0]=Array.from({length:13},(_,i)=>({rank:13-i,suit:i===12?'♥':'♠',faceUp:true}));complete(0);state.done"),0);assert.equal(run("state.cols[0][12].suit='♠';complete(0);state.done"),1);assert.equal(run('state.cols[0].length'),0)});
